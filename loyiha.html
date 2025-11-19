@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HTML, CSS va Python Haqida</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      line-height: 1.7;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 2rem 0;
+      text-align: center;
+      backdrop-filter: blur(5px);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #ffdd57;
+      text-align: center;
+    }
+
+    .card code {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      font-family: 'Courier New', monospace;
+      color: #a8e6cf;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .card h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HTML, CSS va Python Haqida</h1>
+    <p>Veb-dasturlashning asosiy tillari bilan tanishing</p>
+  </header>
+
+  <div class="container">
+    <!-- HTML Card -->
+    <div class="card">
+      <h2>HTML</h2>
+      <p><strong>HyperText Markup Language</strong> — veb-sahifalarning tuzilishini yaratadi.</p>
+      <ul>
+        <li>Matn, rasm, havola va boshqa elementlarni joylashtiradi.</li>
+        <li>Har bir element <code>&lt;tag&gt;</code> bilan boshlanadi.</li>
+      </ul>
+      <h3>Misol:</h3>
+      <pre><code>&lt;h1&gt;Salom, Dunyo!&lt;/h1&gt;</code></pre>
+    </div>
+
+    <!-- CSS Card -->
+    <div class="card">
+      <h2>CSS</h2>
+      <p><strong>Cascading Style Sheets</strong> — sahifaning ko'rinishini boshqaradi.</p>
+      <ul>
+        <li>Rang, shrift, joylashuv, animatsiyalar.</li>
+        <li>HTML elementlariga uslub beradi.</li>
+      </ul>
+      <h3>Misol:</h3>
+      <pre><code>h1 { color: blue; font-size: 24px; }</code></pre>
+    </div>
+
+    <!-- Python Card -->
+    <div class="card">
+      <h2>Python</h2>
+      <p><strong>Python</strong> — sodda va kuchli dasturlash tili.</p>
+      <ul>
+        <li>Veb (Django, Flask), AI, ma'lumotlar tahlili.</li>
+        <li>O'qish oson, sintaksisi sodda.</li>
+      </ul>
+      <h3>Misol:</h3>
+      <pre><code>print("Salom, Python!")</code></pre>
+    </div>
+  </div>
+</body>
+</html>
