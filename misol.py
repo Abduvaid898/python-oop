@@ -1,5 +1,3 @@
-#10
-
 # class Oquvchi:
 #     def __init__(self,ism ,familiya ,yosh):
 #         self.ism=ism
@@ -204,5 +202,470 @@
 # hisob1=Bank(100)
 # print(hisob1.malumot())
 # print(hisob1.pul_qoshish(50))
-# print(hisob1.pul_olish(100))
 
+#dict bilan
+# while True:
+#     oy={
+#         1:"yanvar",
+#         2:"fevral",
+#         3:"mart",
+#         4:"aprel",
+#         5:"may",
+#         6:"iyun",
+#         7:"iyul",
+#         8:"avgust",
+#         9:"sentabr",
+#         10:"oktabr",
+#         11:"noyabr",
+#         12:"dekabr"
+#     }
+
+#     a=int(input("kiriting?"))
+#     get_yozamz=oy.get(a ,"boshqa oy yoq")
+#     print(get_yozamz)
+#     davom=input("yes/no")
+#     if davom=="no":
+#         break
+
+
+# class Talaba:
+#     def __init__(self ,sinf ,maktab):
+#         self.sinf=sinf
+#         self.maktab=maktab
+#     def malumot(self):
+#         return f"{self.maktab}-maktabida {self.sinf}-da oqiydi"
+
+# oquvchi1=Talaba("8" ,"2-son")
+# print(oquvchi1.malumot())
+
+# class Maktab:
+#     def __init__(self ,ism ,familiya):
+#         self.ism=ism
+#         self.familiya=familiya
+#         self.son=0
+#     def oquvchi_qosh(self ,sinf):
+#         self.sinf=sinf
+#         self.son+=1
+#         return f"{self.ism}  {self.familiya} {self.sinf}-oquvchisi ,{self.son}-oquvchi soni"
+    
+# oquvchi1=Maktab("Ixlos" ,"Muxtorov")
+# oquvchi1.oquvchi_qosh(7)
+# print(oquvchi1.oquvchi_qosh())
+
+
+
+# class Avto:
+#     def __init__(self ,model ,narx):
+#         self.model=model
+#         self.narx=narx
+#     def rang(self):
+#         return f"Moshinani rangi xar xil boladi"
+#     def haqida(self):
+#         return f"{self.model}-moshin modeli ,{self.narx}-moshina narxi"
+
+# class Cobalt(Avto):
+#     def rang(self ,rang):
+#         return f"{self.haqida()} ,{rang} moshina rangi"
+    
+# avto1=Cobalt("Cobalt" ,15000)
+# print(avto1.haqida())
+# print(avto1.rang("qora"))
+    
+# from uuid import uuid4
+
+# class Bank:
+#     def __init__(self ,nomi ,id ,hisobi):
+#         self.nomi=nomi
+#         self.__id=id
+#         self.__hisobi=hisobi
+#     def get_infp(self):
+#         return f"Mijozning ismi {self.nomi} ,mojoz hisobida {self.__hisobi} ,mijoz IDsi{self.__id}"
+    
+# mojoz1=Bank("Uzcard" ,15000000 ,uuid4())
+# print(mijoz1.get_info())
+
+#1 init-obyekt yaratilganda ishga tushadi
+#2 str-print()da chiroyli korinish beradi
+#3 repr-debug uchun chiroyli korinish
+#4 
+# 1️⃣ __init__
+
+#  Obyekt yaratilganda ishga tushadi
+
+# class User:
+#     def __init__(self, name):
+#         self.name = name
+
+# u = User("Ali")
+
+# 2️⃣ __str__
+
+#  print() da chiroyli ko‘rinish beradi
+
+# class User:
+#     def __str__(self):
+#         return "Bu User obyekt"
+
+# print(User())
+
+# 3️⃣ __repr__
+
+#  Debug uchun rasmiy ko‘rinish
+
+# class User:
+#     def __repr__(self):
+#         return "User()"
+
+# u = User()
+
+# 4️⃣ __len__
+
+#  len() funksiyasini qo‘llash
+
+# class Box:
+#     def __len__(self):
+#         return 5
+
+# print(len(Box()))
+
+# 5️⃣ __add__
+
+#  + operatorini qo‘llash
+
+# class A:
+#     def __add__(self, other):
+#         return 10 + other
+
+# print(A() + 5)
+
+# 6️⃣ __eq__
+
+#  == orqali taqqoslash
+
+# class A:
+#     def __eq__(self, other):
+#         return True
+
+# print(A() == 5)
+
+# 7️⃣ __getitem__
+
+#  Indeks orqali olish (obj[i])
+
+# class Data:
+#     def __getitem__(self, index):
+#         return index * 2
+
+# d = Data()
+# print(d[3])
+
+# 8️⃣ __setitem__
+
+# Indeks orqali qiymat berish
+
+# class Data:
+#     def __setitem__(self, key, value):
+#         print(key, value)
+
+# d = Data()
+# d[1] = 100
+
+# 9️⃣ __call__
+
+#  Obyektni funksiya kabi chaqirish
+
+# class Hello:
+#     def __call__(self):
+#         return "Salom"
+
+# h = Hello()
+# print(h())
+
+# 🔟 __enter__ / __exit__
+
+#  with bilan ishlash
+
+# class Test:
+#     def __enter__(self):
+#         print("Boshlanish")
+#     def __exit__(self, a, b, c):
+#         print("Tugash")
+
+# with Test():
+
+
+
+
+
+# Dunder metodlar
+# class Student:
+#     def __str__(self):
+#         return f"Student ismi Abduvaid"
+# print(Student())
+
+# class Avto:
+#     def __repr__(self):
+#         return f"Salom"
+    
+# avto1=Avto()
+# print(avto1)
+
+# class Son:
+#     def __len__(self):
+#         return 10
+# print(len(Son()))
+
+# class Qoshish:
+#     def __add__(self ,a):
+#         return 10+a
+# print(Qoshish()+10)
+
+# class Teng:
+#     def __eq__(self, value):
+#         return True
+# print(Teng()==10)
+
+# class Data:
+#     def __getitem__()
+
+
+# class Son:
+#     def __getitem__(self ,a):
+#         return a*2
+    
+# raqam=Son()
+# print(raqam[5])
+
+
+# class Son:
+#     def __setitem__(self ,a ,b):
+#         print(a+b)
+
+# misol=Son()
+# misol[3]=100
+
+# class Salom:
+#     def __call__(self):
+#         return "Salom"
+# hi=Salom() 
+# print(hi())
+
+# class Test:
+#     def __enter__(self):
+#         print("Boshlanish")
+#     def __exit__(self, a, b, c):
+#         print("Tugash")
+
+# with Test():
+
+# class Mijoz:
+#     def __init__(self ,ism ,familiya ,yosh):
+#         self.ism=ism
+#         self.familiya = familiya
+#         self.yosh = yosh
+#     def haqida(self):
+#         return f"{self.ism} {self.familiya} {self.yosh}--yosha"
+
+# object1 = Mijoz("Abduvaid","Xusinov",15)
+# print(object1.haqida())    
+# qaysi_doc=int(input("Qaysi do'qtirni tanlaysiz:"))
+
+# class Shifoxona:
+#     def __init__(self ,qayer):
+#         self.qayer=qayer
+#         self.royhat={
+#             1:"Xusinov Abduvaid" ,
+#             2:"Ixlosbek Muxtorov" ,
+#             3:"Xudoyberganov Abdumajid",
+#             4:"Xasanboyev Go'libjon"
+#         }
+#         return f"{self.haqida()} {self.qayer}-da oqiydi"
+    
+#     def qabul(self):
+#         klass = Mijoz()
+#         return f"{self}uning doktori {self.royhat[qaysi_doc]} bo'ladi va u mijozga xizmat ko'rsatadi  "
+
+# object1 = Shifoxona("xorazm")
+# print(object1.qabul())
+
+# class Mijoz:
+#     def __init__(self ,ism ,familiya ,yosh):
+#         self.ism=ism
+#         self.familiya = familiya
+#         self.yosh = yosh
+#     def haqida(self):
+#         return f"{self.ism} {self.familiya} {self.yosh}--yosha"
+
+# object1 = Mijoz("Abduvaid","Xusinov",15)
+# print(object1.haqida())    
+# qaysi_doc=int(input("Qaysi do'qtirni tanlaysiz:"))
+# class Shifoxona:
+#     def __init__(self,vil):
+#         self.vil = vil
+#         self.royhat={
+#             1:"Xusinov Abduvaid" ,
+#             2:"Ixlosbek Muxtorov" ,
+#             3:"Xudoyberganov Abdumajid",
+#             4:"Xasanboyev Go'libjon"
+#         }
+
+
+# class Doktor:
+#     def __init__(self ,name):
+#         self.name=name
+#         self.bemorlar=[]
+
+#     def add_bemor(self ,bemor_name):
+#         self.bemorlar.append(bemor_name)
+
+#     def show_bemor(self):
+#         return self.bemorlar
+
+#     def count_bemor(self):
+#         return len(self.bemorlar)
+    
+# class Shifoxona:
+#     def __init__(self ,name):
+#         self.name=name
+#         self.doktorlar=[]
+
+#     def add_doktor(self ,doc_name):
+#         self.doktorlar.append(doc_name)
+
+#     def show_doktors(self):
+#         for index ,ism in enumerate(self.doktorlar):
+#             print(f"{index}.{ism}")
+        
+# class Bemor:
+#     def __init__(self ,name):
+#         self.name=name
+    
+#     def choose_doktor(self ,doktor):
+#         doktor.add_bemor(self.name)
+#         print(f"{self.name} {doktor.name} ga navbatga yozildingiz")
+#         print(f"Navbatda:{doktor.count_bemor()}")
+
+
+# bemor1 = Bemor("Abduvaid")
+# doktor1 = Doktor("Abdumajid")
+# shifoxona1 = Shifoxona("tuman shifoxonasi")
+# shifoxona1.add_doktor(doktor1)
+# bemor1.choose_doktor(doktor1)
+
+# class Moshina:
+#     def __init__(self ,model,narx):
+#         self.model=model
+#         self.narx = narx
+#         self.moshinalar = []
+#     def boshlangich(self):
+#         return f"boshlang'ich to'lov:{self.narx/2}"
+       
+#     def moshina_qosh(self ,tur):
+#         self.moshinalar.append(tur)
+
+#     def korish(self):
+#         return self.moshinalar
+    
+#     def soni(self):
+#         return len(self.moshinalar)
+    
+
+# class Avtosalon:
+#     def __init__(self ,nomi):
+#         self.nomi = nomi
+#         self.brendlar = []
+
+#     def add_brend(self ,new):
+#         self.brendlar.append(new)
+
+#     def korish(self):
+#         for index ,ism in enumerate(self.brendlar):
+#             print(f"{index}.{ism}")
+
+# class Xaridor:
+#     def __init__(self ,name):
+#         self.name = name
+#     def moshina_buy(self ,moshina):
+#         moshina.moshina_qosh(self.name)
+#         print(f"{self.name} {moshina.model} moshinasini oldi va {moshina.boshlangich()}")
+#         print(f"Sizdan oldin:{moshina.soni()}")
+        
+# xaridor1=Xaridor("Humoyun")
+# xaridor2 =Xaridor("ALI")
+# moshina1 = Moshina("Chevrolet Qobalt" ,170000000)
+# moshina2 = Moshina("Qobalt" ,419000000)
+# salon1 = Avtosalon("Chevrolet SHOP")
+# salon1.add_brend(moshina1)
+# salon1.add_brend(moshina2)
+# xaridor1.moshina_buy(moshina1)
+# xaridor2.moshina_buy(moshina2)
+# xaridor2.moshina_buy(moshina1)
+
+#                           2.16.2026
+# class Ovqat: 
+#     def init(self, nomi, narxi): 
+#         self.nomi = nomi 
+#         self.narxi = narxi 
+#     def get_info(self): 
+#         return f"Ovqat nomi - {self.nomi}, narxi - {self.narxi}" 
+# class Restoran: 
+#     def init(self, r_nomi): 
+#         self.r_name = r_nomi 
+#         self.royhat = [] 
+#     def add_ovqat(self, ovqat): 
+#         self.royhat.append(ovqat) 
+#     def info(self): 
+#         info_pro = "\n".join([i.get_info() for i in self.royhat])
+#         return f"Restoran nomi - {self.r_name}\n{info_pro}" 
+# sh1 = Restoran("Sardor_kafe") 
+# sh1.add_ovqat(Ovqat("Palov", 20000)) 
+# sh1.add_ovqat(Ovqat("Shashlik", 15000))
+# print(sh1.info())
+
+
+#3
+class Ovqat:
+    def __init__(self ,ovqat,narx):
+        self.ovqat=ovqat
+        self.narx = narx
+        self.ovqatlar = [] 
+    def ovqat_qosh(self ,tur):
+        self.ovqatlar.append(tur)
+
+    def korish(self):
+        return self.ovqatlar
+    
+    def soni(self):
+        return len(self.ovqatlar)
+    
+
+class Restoran:
+    def __init__(self ,nomi):
+        self.nomi = nomi
+        self.turlar = []
+
+    def add_ovqat(self ,new):
+        self.turlar.append(new)
+
+    def korish(self):
+        for index ,ism in enumerate(self.turlar):
+            print(f"{index}.{ism}")
+
+class Xaridor:
+    def __init__(self ,name ,narx ,nechta):
+        self.name = name
+        self.narx=narx
+        self.nechta=nechta
+    def food_buy(self ,food):
+        food.ovqat_qosh(self.name)
+        print(f"{self.name} {food.ovqat} ovqatini oldi va narxi:{self.narx*self.nechta}")
+        print(f"Sizdan oldin:{food.soni()}")
+xaridor1=Xaridor("Humoyun" ,20000 ,5)
+xaridor2 =Xaridor("ALI" ,40000 ,4)
+ovqat1 = Ovqat("Polov" ,25000)
+ovqat2 = Ovqat("shashlik" ,"18000")
+res1 = Restoran("OPPA PIZA")
+res1.add_ovqat(ovqat1)
+res1.add_ovqat(ovqat2)
+xaridor1.food_buy(ovqat1)
+xaridor2.food_buy(ovqat2)
