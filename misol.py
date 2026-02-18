@@ -624,48 +624,98 @@
 
 
 #3
-class Ovqat:
-    def __init__(self ,ovqat,narx):
-        self.ovqat=ovqat
-        self.narx = narx
-        self.ovqatlar = [] 
-    def ovqat_qosh(self ,tur):
-        self.ovqatlar.append(tur)
+# class Ovqat:
+#     def __init__(self ,ovqat,narx):
+#         self.ovqat=ovqat
+#         self.narx = narx
+#         self.ovqatlar = [] 
+#     def ovqat_qosh(self ,tur):
+#         self.ovqatlar.append(tur)
 
-    def korish(self):
-        return self.ovqatlar
+#     def korish(self):
+#         return self.ovqatlar
     
-    def soni(self):
-        return len(self.ovqatlar)
+#     def soni(self):
+#         return len(self.ovqatlar)
     
 
-class Restoran:
+# class Restoran:
+#     def __init__(self ,nomi):
+#         self.nomi = nomi
+#         self.turlar = []
+
+#     def add_ovqat(self ,new):
+#         self.turlar.append(new)
+
+#     def korish(self):
+#         for index ,ism in enumerate(self.turlar):
+#             print(f"{index}.{ism}")
+
+# class Xaridor:
+#     def __init__(self ,name ,narx ,nechta):
+#         self.name = name
+#         self.narx=narx
+#         self.nechta=nechta
+#     def food_buy(self ,food):
+#         food.ovqat_qosh(self.name)
+#         print(f"{self.name} {food.ovqat} ovqatini oldi va narxi:{self.narx*self.nechta}")
+#         print(f"Sizdan oldin:{food.soni()}")
+# xaridor1=Xaridor("Humoyun" ,20000 ,5)
+# xaridor2 =Xaridor("ALI" ,40000 ,4)
+# ovqat1 = Ovqat("Polov" ,25000)
+# ovqat2 = Ovqat("shashlik" ,"18000")
+# res1 = Restoran("OPPA PIZA")
+# res1.add_ovqat(ovqat1)
+# res1.add_ovqat(ovqat2)
+# xaridor1.food_buy(ovqat1)
+# xaridor2.food_buy(ovqat2)
+
+
+# 2.17.2026
+
+class Yonalish:
+    def __init__(self ,qayerdan ,qayerga ,narx):
+        self.qayerdan=qayerdan
+        self.qayerga=qayerga
+        self.narx=narx
+    def show_map(self):
+        return f"Siz {self.qayerdan}-{self.qayerga} yo'nalishin tanladingiz"
+    
+    def vagon_turi(self ,tur):
+        self.tur=tur
+        if self.tur=="lux":
+            yangi_narx=self.narx+(self.narx/2)
+            return f"Sizning vagoningiz turi lux bo'lgani uchun narxiga{yangi_narx}"
+        else:
+            return f"Siz oddiy vagonda ketasiz"
+class Poyezd:
     def __init__(self ,nomi):
-        self.nomi = nomi
-        self.turlar = []
-
-    def add_ovqat(self ,new):
-        self.turlar.append(new)
-
+        self.nomi=nomi
+        self.vagon=[]
+    def vagon_qosh(self ,new_vagon):
+        self.vagon.append(new_vagon)
     def korish(self):
-        for index ,ism in enumerate(self.turlar):
+        for index ,ism in enumerate(self.vagon):
             print(f"{index}.{ism}")
 
 class Xaridor:
-    def __init__(self ,name ,narx ,nechta):
-        self.name = name
-        self.narx=narx
-        self.nechta=nechta
-    def food_buy(self ,food):
-        food.ovqat_qosh(self.name)
-        print(f"{self.name} {food.ovqat} ovqatini oldi va narxi:{self.narx*self.nechta}")
-        print(f"Sizdan oldin:{food.soni()}")
-xaridor1=Xaridor("Humoyun" ,20000 ,5)
-xaridor2 =Xaridor("ALI" ,40000 ,4)
-ovqat1 = Ovqat("Polov" ,25000)
-ovqat2 = Ovqat("shashlik" ,"18000")
-res1 = Restoran("OPPA PIZA")
-res1.add_ovqat(ovqat1)
-res1.add_ovqat(ovqat2)
-xaridor1.food_buy(ovqat1)
-xaridor2.food_buy(ovqat2)
+    def __init__(self ,ism ,familiya ,yosh):
+        self.ism=ism
+        self.familiya=familiya
+        self.yosh=yosh
+    def chipta(self, id):
+        self.id=id
+        if self.yosh<=5:
+            return f"{self.ism} {self.familiya} sizning yoshingiz 5dan kichik bo'lgani uchun chipta bepul"
+        else:
+            return f"{self.ism} {self.familiya} sizning idingzi {self.id} va siz kassadan chipta sotib oling"
+    def yakuniy(self):
+        print(f"{self.ism} {self.familiya} sizning yo'nalishingiz:{self.show_map()}\n{self.vagon_turi()}\n{self.chipta(123456)}")
+    
+xaridor1=Xaridor("Abduvaid" ,"Xusinov" ,2)
+chipta1=Yonalish("Xorazm" ,"Toshkent" ,500000)
+poyezd1=Poyezd("Afrosiob")
+poyezd1.vagon_qosh(chipta1)
+print(chipta1.show_map())
+print(chipta1.vagon_turi("lux"))
+print(xaridor1.chipta(123456))
